@@ -1,0 +1,1 @@
+package net.minecraft.world.item; public class ItemStack { public static final ItemStack EMPTY = new ItemStack(null); public final String id; public ItemStack(String id) { this.id = id; } public boolean isEmpty() { return id == null; } }

@@ -1,0 +1,2 @@
+package net.minecraft.client.gui; public class Gui { public Hud hud; public net.minecraft.client.gui.screens.Screen screen() { return null; } public void setScreen(net.minecraft.client.gui.screens.Screen s) {} public net.minecraft.client.gui.components.toasts.ToastManager toastManager() { return null; }
+ public static class Hud { public net.minecraft.client.gui.components.ChatComponent getChat() { return null; } } }

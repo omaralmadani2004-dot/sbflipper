@@ -1,0 +1,3 @@
+package net.minecraft.client; public class Minecraft { public net.minecraft.client.multiplayer.ClientLevel level; public net.minecraft.client.player.LocalPlayer player; public net.minecraft.client.gui.Gui gui; public final net.minecraft.client.gui.Font font = new net.minecraft.client.gui.Font(); public net.minecraft.client.multiplayer.ClientPacketListener getConnection() { return null; }
+ private static final Minecraft I = new Minecraft(); public static Minecraft getInstance() { return I; } public net.minecraft.client.multiplayer.ServerData getCurrentServer() { return null; } public net.minecraft.client.sounds.SoundManager getSoundManager() { return null; }
+ public void execute(Runnable r) {} public void schedule(Runnable r) {} }

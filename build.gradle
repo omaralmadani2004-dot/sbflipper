@@ -1,0 +1,58 @@
+plugins {
+	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+}
+
+// Pick the Minecraft version: ./gradlew build -Pmc=26.2 (default in gradle.properties).
+def mcVersion = project.property("mc").toString()
+def mcFile = file("versions/${mcVersion}.properties")
+if (!mcFile.exists()) throw new GradleException("No versions/${mcVersion}.properties (have: ${file('versions').list().join(', ')})")
+def mcProps = new Properties()
+mcFile.withInputStream { mcProps.load(it) }
+
+base {
+	archivesName = "sbflipper-mc${mcVersion}"
+}
+
+// Each version gets its own build folder so switching versions never mixes outputs.
+layout.buildDirectory = file("build/${mcVersion}")
+
+sourceSets {
+	main {
+		// The one class whose code differs between Minecraft versions.
+		java.srcDir "src/compat/${mcProps.getProperty('compat')}/java"
+	}
+}
+
+// Minecraft 26.1+ ships unobfuscated, so there's no mappings line: the code uses Mojang's own names.
+dependencies {
+	minecraft "com.mojang:minecraft:${mcProps.getProperty('minecraft_version')}"
+	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
+	implementation "net.fabricmc.fabric-api:fabric-api:${mcProps.getProperty('fabric_api_version')}"
+	// Gson comes with Minecraft, java.net.http with the JDK: no extra libraries needed.
+}
+
+processResources {
+	def props = [version: project.version.toString(), minecraft_dep: mcProps.getProperty('minecraft_dep')]
+	inputs.properties props
+
+	filesMatching("fabric.mod.json") {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	it.options.release = 25
+	it.options.encoding = "UTF-8"
+}
+
+java {
+	sourceCompatibility = JavaVersion.VERSION_25
+	targetCompatibility = JavaVersion.VERSION_25
+}
+
+// Copy the finished jar to dist/ so every version's jar ends up in one place.
+def distTask = tasks.register('dist', Copy) {
+	from(tasks.named('jar'))
+	into(rootProject.file('dist'))
+}
+tasks.named('build') { finalizedBy distTask }

@@ -1,0 +1,5 @@
+package net.minecraft.client.gui.screens; import net.minecraft.client.Minecraft; import net.minecraft.client.gui.*; import net.minecraft.client.gui.components.AbstractWidget; import net.minecraft.client.input.*; import net.minecraft.network.chat.Component;
+public abstract class Screen { protected Minecraft minecraft; protected Font font; public int width, height; protected Screen(Component title) {}
+ protected void init() {} public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float a) {} public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float a) {}
+ public boolean mouseClicked(MouseButtonEvent e, boolean d) { return false; } public boolean mouseScrolled(double a, double b, double c, double d) { return false; } public boolean keyPressed(KeyEvent e) { return false; }
+ public void removed() {} public void tick() {} public boolean isPauseScreen() { return true; } public void onClose() {} protected <T extends AbstractWidget> T addRenderableWidget(T w) { return w; } protected void setInitialFocus(AbstractWidget w) {} }

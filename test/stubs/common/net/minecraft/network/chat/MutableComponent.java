@@ -1,0 +1,3 @@
+package net.minecraft.network.chat; import java.util.function.UnaryOperator; import net.minecraft.ChatFormatting;
+public class MutableComponent implements Component { public String text = ""; @Override public String getString() { return text; } public MutableComponent append(Component c) { return this; } public MutableComponent append(String s) { return this; }
+ public MutableComponent withStyle(ChatFormatting... f) { return this; } public MutableComponent withStyle(ChatFormatting f) { return this; } public MutableComponent withStyle(UnaryOperator<Style> op) { return this; } public MutableComponent withStyle(Style s) { return this; } public MutableComponent withColor(int rgb) { return this; } }

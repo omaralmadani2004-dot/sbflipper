@@ -1,0 +1,1 @@
+package net.minecraft.client.gui.components; import net.minecraft.network.chat.Component; public abstract class AbstractWidget { public boolean active = true; public int getX() { return 0; } public int getY() { return 0; } public void setMessage(Component c) {} }

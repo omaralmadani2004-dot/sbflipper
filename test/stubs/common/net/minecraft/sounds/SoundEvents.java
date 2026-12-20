@@ -1,0 +1,1 @@
+package net.minecraft.sounds; public class SoundEvents { public static final net.minecraft.core.Holder.Reference<SoundEvent> NOTE_BLOCK_PLING = null, NOTE_BLOCK_BELL = null, NOTE_BLOCK_CHIME = null; public static final SoundEvent PLAYER_LEVELUP = null, EXPERIENCE_ORB_PICKUP = null, AMETHYST_BLOCK_CHIME = null, ANVIL_LAND = null; }

@@ -1,0 +1,1 @@
+package net.minecraft.client.multiplayer; public class ClientPacketListener { public java.util.Collection<PlayerInfo> getListedOnlinePlayers() { return java.util.List.of(); } public void sendCommand(String c) {} }

@@ -1,0 +1,1 @@
+package net.minecraft.world.scores; import net.minecraft.network.chat.Component; public class PlayerTeam { public Component getPlayerPrefix() { return null; } public Component getPlayerSuffix() { return null; } }

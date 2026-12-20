@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "sbflipper",
+	"version": "${version}",
+	"name": "SkyBlock Flipper",
+	"description": "Info-only flip finder for Hypixel SkyBlock: bazaar order flips, AH lowest-BIN snipes, craft, forge and NPC flips. Never clicks, buys or lists anything for you.",
+	"authors": ["Omar"],
+	"license": "MIT",
+	"environment": "client",
+	"entrypoints": {
+		"client": ["dev.sbflipper.client.SbFlipperClient"]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "${minecraft_dep}",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

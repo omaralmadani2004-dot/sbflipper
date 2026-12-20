@@ -1,0 +1,2 @@
+package net.minecraft.client.resources.sounds; import net.minecraft.core.Holder; import net.minecraft.sounds.SoundEvent;
+public class SimpleSoundInstance implements SoundInstance { public static SimpleSoundInstance forUI(Holder<SoundEvent> s, float pitch) { return null; } public static SimpleSoundInstance forUI(SoundEvent s, float pitch) { return null; } public static SimpleSoundInstance forUI(SoundEvent s, float pitch, float volume) { return null; } }

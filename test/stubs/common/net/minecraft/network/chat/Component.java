@@ -1,0 +1,1 @@
+package net.minecraft.network.chat; public interface Component { static MutableComponent literal(String s) { MutableComponent m = new MutableComponent(); m.text = s; return m; } default String getString() { return ""; } }
